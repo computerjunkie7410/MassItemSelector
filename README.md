@@ -31,15 +31,7 @@ The number of buildings you can select depends on the dismantle limit. Pair this
 
 ## Mass Item Selector for Dismantling
 
-<video width="640" controls muted loop>
-  <source src="https://i.imgur.com/HwbiF4S.mp4" type="video/mp4">
-</video>
-
-## Mass Item Selector with Quick Blueprint
-
-<video width="640" controls muted loop>
-  <source src="https://i.imgur.com/cHm61pD.mp4" type="video/mp4">
-</video>
+[![Watch Demo](https://img.youtube.com/vi/2KnRlyTbK6Q/hqdefault.jpg)](https://www.youtube.com/watch?v=2KnRlyTbK6Q)
 
 ## Version 2.0.0
 
