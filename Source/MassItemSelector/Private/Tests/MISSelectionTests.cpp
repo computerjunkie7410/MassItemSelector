@@ -1113,8 +1113,13 @@ bool FMISSelectionApplyTest::RunTest(const FString&)
     Module.SetSelectionTypeEnabled(Selected->GetClass(), true);
     Module.SetSelectionTypeEnabled(Excluded->GetClass(), false);
     TestFalse(TEXT("Reversing checkbox edits removes unnecessary work"), Module.HasSelectionEdits());
-    Module.SetSelectionTypeEnabled(Selected->GetClass(), false);
-    Module.SetSelectionTypeEnabled(Excluded->GetClass(), true);
+    Module.SetAllSelectionTypesEnabled(false);
+    TestTrue(TEXT("Select None stages removal of selected buildings"), SelectedRow->PendingEnabled.IsSet() && !SelectedRow->PendingEnabled.GetValue());
+    TestFalse(TEXT("Select None leaves excluded buildings unchecked"), ExcludedRow->PendingEnabled.IsSet());
+    Module.SetAllSelectionTypesEnabled(true);
+    TestFalse(TEXT("Select All clears a pending removal"), SelectedRow->PendingEnabled.IsSet());
+    TestTrue(TEXT("Select All stages restoration of excluded buildings"), ExcludedRow->PendingEnabled.IsSet() && ExcludedRow->PendingEnabled.GetValue());
+    TestEqual(TEXT("Bulk edits leave native selection unchanged before Apply"), Pending.Num(), 1);
     Module.CloseSelectionInteraction();
     TestFalse(TEXT("Closing ADF discards unapplied edits"), Module.HasSelectionEdits());
     TestTrue(TEXT("Discarded edits leave no queued work"), Module.SelectionOperations.IsEmpty());

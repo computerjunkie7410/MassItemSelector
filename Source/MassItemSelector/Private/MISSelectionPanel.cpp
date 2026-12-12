@@ -80,11 +80,28 @@ void SMISSelectionPanel::Construct(const FArguments& Args)
                     [ SNew(STextBlock).Text_Lambda([this] { return Owner->GetSelectionStatus(); }).AutoWrapText(true)
                         .Visibility_Lambda([this] { return Owner->GetSelectionStatus().IsEmpty() ? EVisibility::Collapsed : EVisibility::Visible; }) ]
                     + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)
-                    [ SNew(SButton).Text(LOCTEXT("SelectionApply", "Apply"))
+                    [
+                        SNew(SHorizontalBox)
                         .IsEnabled_Lambda([this] {
-                            return Owner->IsSelectionInteractive() && !Owner->IsSelectionBusy() && Owner->HasSelectionEdits();
+                            return Owner->IsSelectionInteractive() && !Owner->IsSelectionBusy();
                         })
-                        .OnClicked_Lambda([this] { Owner->ApplySelectionEdits(); return FReply::Handled(); }) ]
+                        + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)
+                        [
+                            SNew(SButton).Text(LOCTEXT("SelectionSelectAll", "Select All"))
+                            .OnClicked_Lambda([this] { Owner->SetAllSelectionTypesEnabled(true); return FReply::Handled(); })
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)
+                        [
+                            SNew(SButton).Text(LOCTEXT("SelectionSelectNone", "Select None"))
+                            .OnClicked_Lambda([this] { Owner->SetAllSelectionTypesEnabled(false); return FReply::Handled(); })
+                        ]
+                        + SHorizontalBox::Slot().AutoWidth()
+                        [
+                            SNew(SButton).Text(LOCTEXT("SelectionApply", "Apply"))
+                            .IsEnabled_Lambda([this] { return Owner->HasSelectionEdits(); })
+                            .OnClicked_Lambda([this] { Owner->ApplySelectionEdits(); return FReply::Handled(); })
+                        ]
+                    ]
                 ]
             ]
         ]
@@ -479,6 +496,12 @@ void FMISModule::SetSelectionTypeEnabled(UClass* Class, bool bEnabled)
     if (bEnabled ? (*Row)->Excluded == 0 : (*Row)->Selected == 0) (*Row)->PendingEnabled.Reset();
     else (*Row)->PendingEnabled = bEnabled;
     SelectionMessage = FText::GetEmpty();
+}
+
+void FMISModule::SetAllSelectionTypesEnabled(bool bEnabled)
+{
+    for (const auto& Row : SelectionTypes)
+        SetSelectionTypeEnabled(Row->Class.Get(), bEnabled);
 }
 
 bool FMISModule::HasSelectionEdits() const

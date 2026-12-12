@@ -43,6 +43,7 @@ public:
     bool IsScanning() const { return bScanning; }
     const TArray<TSharedPtr<FMISSelectionType>>& GetSelectionTypes() const { return SelectionTypes; }
     void SetSelectionTypeEnabled(UClass* Class, bool bEnabled);
+    void SetAllSelectionTypesEnabled(bool bEnabled);
     void ApplySelectionEdits();
     bool HasSelectionEdits() const;
     bool IsSelectionInteractive() const { return bSelectionInteractive; }
