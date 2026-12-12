@@ -67,6 +67,7 @@ with checked_archive(archive) as release:
         expected_files.update(prefix + f'Content/Paks/{target}/MassItemSelectorFactoryGame-{target}.{extension}' for extension in ('pak', 'ucas', 'utoc'))
         descriptor = json.loads(release.read(prefix + 'MassItemSelector.uplugin').decode('utf-8-sig'))
         assert descriptor['VersionName'] == descriptor['SemVersion'] == source_descriptor['VersionName'] == source_descriptor['SemVersion']
+        assert descriptor['Version'] == source_descriptor['Version'] == int(descriptor['SemVersion'].split('.', 1)[0])
         assert descriptor['GameFeature'] is True
         assert descriptor['GameVersion'] == source_descriptor['GameVersion']
         assert any(plugin['Name'] == 'SML' and plugin['SemVersion'] == expected_sml for plugin in descriptor['Plugins'])
